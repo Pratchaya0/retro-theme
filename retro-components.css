@@ -1,0 +1,1693 @@
+/**
+ * Retro GTK2 Theme - Extended Components
+ * Additional UI components for the retro theme
+ */
+
+/* ============================================
+   ACCORDION
+   ============================================ */
+.retro-accordion {
+    border: 1px solid var(--retro-border);
+    background: var(--retro-bg);
+}
+
+.retro-accordion-item {
+    border-bottom: 1px solid var(--retro-shadow);
+}
+
+.retro-accordion-item:last-child {
+    border-bottom: none;
+}
+
+.retro-accordion-trigger {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    background: linear-gradient(to bottom, var(--retro-bg), var(--retro-bg-dark));
+    border: none;
+    border-bottom: 1px solid var(--retro-shadow);
+    cursor: pointer;
+    font-family: var(--retro-font-family);
+    font-size: var(--retro-font-size);
+    text-align: left;
+}
+
+.retro-accordion-trigger:hover {
+    background: linear-gradient(to bottom, var(--retro-highlight), var(--retro-bg));
+}
+
+.retro-accordion-trigger::after {
+    content: '▼';
+    font-size: 8px;
+    transition: transform 0.2s;
+}
+
+.retro-accordion-item.open .retro-accordion-trigger::after {
+    transform: rotate(180deg);
+}
+
+.retro-accordion-content {
+    display: none;
+    padding: 12px;
+    background: #fff;
+}
+
+.retro-accordion-item.open .retro-accordion-content {
+    display: block;
+}
+
+/* ============================================
+   ALERT
+   ============================================ */
+.retro-alert {
+    padding: 10px 12px;
+    border: 1px solid;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: var(--retro-font-size);
+}
+
+.retro-alert-icon {
+    flex-shrink: 0;
+    font-size: 16px;
+}
+
+.retro-alert-content {
+    flex: 1;
+}
+
+.retro-alert-title {
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+.retro-alert-description {
+    opacity: 0.9;
+}
+
+.retro-alert.info {
+    background: var(--retro-info-bg);
+    border-color: var(--retro-info);
+    color: #1a4a6e;
+}
+
+.retro-alert.success {
+    background: var(--retro-success-bg);
+    border-color: #4e9a06;
+    color: #2e5a02;
+}
+
+.retro-alert.warning {
+    background: var(--retro-warning-bg);
+    border-color: #c4a000;
+    color: #5c4a00;
+}
+
+.retro-alert.danger {
+    background: var(--retro-danger-bg);
+    border-color: var(--retro-danger);
+    color: #8b0000;
+}
+
+/* ============================================
+   AVATAR
+   ============================================ */
+.retro-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid;
+    border-color: var(--retro-shadow) var(--retro-highlight) var(--retro-highlight) var(--retro-shadow);
+    background: var(--retro-bg-dark);
+    overflow: hidden;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.retro-avatar.sm { width: 24px; height: 24px; font-size: 10px; }
+.retro-avatar.md { width: 32px; height: 32px; font-size: 12px; }
+.retro-avatar.lg { width: 48px; height: 48px; font-size: 16px; }
+.retro-avatar.xl { width: 64px; height: 64px; font-size: 20px; }
+
+.retro-avatar.round { border-radius: 50%; }
+.retro-avatar.square { border-radius: 0; }
+
+.retro-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.retro-avatar-group {
+    display: flex;
+}
+
+.retro-avatar-group .retro-avatar {
+    margin-left: -8px;
+    border: 2px solid var(--retro-bg);
+}
+
+.retro-avatar-group .retro-avatar:first-child {
+    margin-left: 0;
+}
+
+/* ============================================
+   BADGE
+   ============================================ */
+.retro-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 1px 6px;
+    font-size: 10px;
+    font-weight: bold;
+    border: 1px solid;
+    border-color: var(--retro-highlight) var(--retro-shadow) var(--retro-shadow) var(--retro-highlight);
+    background: var(--retro-bg);
+}
+
+.retro-badge.primary {
+    background: var(--retro-selected-bg);
+    color: #fff;
+    border-color: #5a7994 #3a5974 #3a5974 #5a7994;
+}
+
+.retro-badge.success {
+    background: var(--retro-success);
+    color: #1a3a0a;
+    border-color: #9ae254 #5a9216 #5a9216 #9ae254;
+}
+
+.retro-badge.warning {
+    background: var(--retro-warning);
+    color: #5c4a00;
+    border-color: #fce97f #c4a000 #c4a000 #fce97f;
+}
+
+.retro-badge.danger {
+    background: var(--retro-danger);
+    color: #fff;
+    border-color: #ff7373 #bf3030 #bf3030 #ff7373;
+}
+
+.retro-badge.outline {
+    background: transparent;
+    border: 1px solid currentColor;
+}
+
+/* ============================================
+   BREADCRUMB
+   ============================================ */
+.retro-breadcrumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+    font-size: var(--retro-font-size);
+    padding: 4px 0;
+}
+
+.retro-breadcrumb-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.retro-breadcrumb-link {
+    color: var(--retro-link);
+    text-decoration: none;
+    padding: 2px 4px;
+}
+
+.retro-breadcrumb-link:hover {
+    text-decoration: underline;
+    background: var(--retro-info-bg);
+}
+
+.retro-breadcrumb-separator {
+    color: var(--retro-text-muted);
+}
+
+.retro-breadcrumb-current {
+    color: var(--retro-text);
+    font-weight: bold;
+}
+
+/* ============================================
+   BUTTON GROUP
+   ============================================ */
+.retro-btn-group {
+    display: inline-flex;
+}
+
+.retro-btn-group .retro-btn {
+    border-radius: 0;
+    margin-left: -1px;
+}
+
+.retro-btn-group .retro-btn:first-child {
+    margin-left: 0;
+}
+
+.retro-btn-group.vertical {
+    flex-direction: column;
+}
+
+.retro-btn-group.vertical .retro-btn {
+    margin-left: 0;
+    margin-top: -1px;
+}
+
+.retro-btn-group.vertical .retro-btn:first-child {
+    margin-top: 0;
+}
+
+/* ============================================
+   CALENDAR
+   ============================================ */
+.retro-calendar {
+    background: var(--retro-bg);
+    border: 1px solid var(--retro-border);
+    padding: 8px;
+    width: 240px;
+    font-size: var(--retro-font-size);
+}
+
+.retro-calendar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    padding: 4px;
+}
+
+.retro-calendar-title {
+    font-weight: bold;
+}
+
+.retro-calendar-nav {
+    display: flex;
+    gap: 4px;
+}
+
+.retro-calendar-nav-btn {
+    width: 20px;
+    height: 20px;
+    border: 1px solid;
+    border-color: var(--retro-highlight) var(--retro-shadow) var(--retro-shadow) var(--retro-highlight);
+    background: var(--retro-bg);
+    cursor: pointer;
+    font-size: 10px;
+}
+
+.retro-calendar-nav-btn:hover {
+    background: var(--retro-bg-dark);
+}
+
+.retro-calendar-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
+    margin-bottom: 4px;
+}
+
+.retro-calendar-weekday {
+    text-align: center;
+    font-weight: bold;
+    padding: 4px;
+    font-size: 10px;
+    color: var(--retro-text-muted);
+}
+
+.retro-calendar-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
+}
+
+.retro-calendar-day {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid transparent;
+    background: #fff;
+    cursor: pointer;
+    font-size: 11px;
+}
+
+.retro-calendar-day:hover {
+    background: var(--retro-info-bg);
+    border-color: var(--retro-info);
+}
+
+.retro-calendar-day.other-month {
+    color: var(--retro-text-muted);
+    background: var(--retro-bg);
+}
+
+.retro-calendar-day.today {
+    border: 1px solid var(--retro-selected-bg);
+    font-weight: bold;
+}
+
+.retro-calendar-day.selected {
+    background: var(--retro-selected-bg);
+    color: #fff;
+}
+
+/* ============================================
+   CARD
+   ============================================ */
+.retro-card {
+    background: var(--retro-bg);
+    border: 1px solid;
+    border-color: var(--retro-highlight) var(--retro-shadow) var(--retro-shadow) var(--retro-highlight);
+    box-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+.retro-card-header {
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--retro-shadow);
+    background: linear-gradient(to bottom, var(--retro-bg), var(--retro-bg-dark));
+}
+
+.retro-card-title {
+    font-weight: bold;
+    font-size: var(--retro-font-size);
+}
+
+.retro-card-description {
+    font-size: var(--retro-font-size-sm);
+    color: var(--retro-text-muted);
+    margin-top: 2px;
+}
+
+.retro-card-body {
+    padding: 12px;
+}
+
+.retro-card-footer {
+    padding: 8px 12px;
+    border-top: 1px solid var(--retro-shadow);
+    background: var(--retro-bg);
+}
+
+/* ============================================
+   CAROUSEL
+   ============================================ */
+.retro-carousel {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid;
+    border-color: var(--retro-shadow) var(--retro-highlight) var(--retro-highlight) var(--retro-shadow);
+}
+
+.retro-carousel-track {
+    display: flex;
+    transition: transform 0.3s ease;
+}
+
+.retro-carousel-slide {
+    flex-shrink: 0;
+    width: 100%;
+}
+
+.retro-carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 28px;
+    height: 28px;
+    border: 1px solid;
+    border-color: var(--retro-highlight) var(--retro-shadow) var(--retro-shadow) var(--retro-highlight);
+    background: var(--retro-bg);
+    cursor: pointer;
+    font-size: 14px;
+    z-index: 10;
+}
+
+.retro-carousel-btn:hover {
+    background: var(--retro-highlight);
+}
+
+.retro-carousel-btn.prev { left: 8px; }
+.retro-carousel-btn.next { right: 8px; }
+
+.retro-carousel-dots {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px;
+    background: var(--retro-bg);
+}
+
+.retro-carousel-dot {
+    width: 10px;
+    height: 10px;
+    border: 1px solid var(--retro-border);
+    background: var(--retro-bg-dark);
+    cursor: pointer;
+}
+
+.retro-carousel-dot.active {
+    background: var(--retro-selected-bg);
+}
+
+/* ============================================
+   COLLAPSIBLE
+   ============================================ */
+.retro-collapsible {}
+
+.retro-collapsible-trigger {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    padding: 4px;
+}
+
+.retro-collapsible-trigger::before {
+    content: '▶';
+    font-size: 8px;
+    transition: transform 0.2s;
+}
+
+.retro-collapsible.open .retro-collapsible-trigger::before {
+    transform: rotate(90deg);
+}
+
+.retro-collapsible-content {
+    display: none;
+    padding: 8px 8px 8px 20px;
+}
+
+.retro-collapsible.open .retro-collapsible-content {
+    display: block;
+}
+
+/* ============================================
+   COMBOBOX
+   ============================================ */
+.retro-combobox {
+    position: relative;
+    display: inline-block;
+}
+
+.retro-combobox-input {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.retro-combobox-input input {
+    flex: 1;
+    border: 1px solid;
+    border-color: var(--retro-shadow) var(--retro-highlight) var(--retro-highlight) var(--retro-shadow);
+    background: #fff;
+    padding: 3px 6px;
+    font-family: var(--retro-font-family);
+    font-size: var(--retro-font-size);
+}
+
+.retro-combobox-toggle {
+    width: 20px;
+    height: 22px;
+    border: 1px solid;
+    border-color: var(--retro-highlight) var(--retro-shadow) var(--retro-shadow) var(--retro-highlight);
+    background: var(--retro-bg);
+    cursor: pointer;
+    font-size: 8px;
+}
+
+.retro-combobox-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #fff;
+    border: 1px solid var(--retro-border);
+    max-height: 200px;
+    overflow-y: auto;
+    z-index: 100;
+    display: none;
+}
+
+.retro-combobox.open .retro-combobox-dropdown {
+    display: block;
+}
+
+.retro-combobox-option {
+    padding: 4px 8px;
+    cursor: pointer;
+}
+
+.retro-combobox-option:hover,
+.retro-combobox-option.highlighted {
+    background: var(--retro-selected-bg);
+    color: #fff;
+}
+
+/* ============================================
+   COMMAND PALETTE
+   ============================================ */
+.retro-command {
+    background: var(--retro-bg);
+    border: 1px solid var(--retro-border);
+    box-shadow: 4px 4px 12px rgba(0,0,0,0.3);
+    width: 400px;
+    max-height: 400px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.retro-command-input {
+    padding: 8px;
+    border-bottom: 1px solid var(--retro-shadow);
+}
+
+.retro-command-input input {
+    width: 100%;
+    border: 1px solid;
+    border-color: var(--retro-shadow) var(--retro-highlight) var(--retro-highlight) var(--retro-shadow);
+    padding: 6px 8px;
+    font-size: var(--retro-font-size);
+}
+
+.retro-command-list {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.retro-command-group {
+    padding: 4px 0;
+}
+
+.retro-command-group-title {
+    padding: 4px 12px;
+    font-size: var(--retro-font-size-sm);
+    color: var(--retro-text-muted);
+    font-weight: bold;
+}
+
+.retro-command-item {
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+}
+
+.retro-command-item:hover,
+.retro-command-item.selected {
+    background: var(--retro-selected-bg);
+    color: #fff;
+}
+
+.retro-command-shortcut {
+    font-family: var(--retro-font-mono);
+    font-size: 10px;
+    opacity: 0.7;
+}
+
+/* ============================================
+   CONTEXT MENU
+   ============================================ */
+.retro-context-menu {
+    position: fixed;
+    background: var(--retro-bg);
+    border: 1px solid var(--retro-border);
+    box-shadow: 2px 2px 6px rgba(0,0,0,0.3);
+    min-width: 160px;
+    z-index: 9999;
+    padding: 2px 0;
+}
+
+.retro-context-menu-item {
+    padding: 4px 24px 4px 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    font-size: var(--retro-font-size);
+}
+
+.retro-context-menu-item:hover {
+    background: var(--retro-selected-bg);
+    color: #fff;
+}
+
+.retro-context-menu-item.disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.retro-context-menu-item.disabled:hover {
+    background: transparent;
+    color: inherit;
+}
+
+.retro-context-menu-separator {
+    height: 1px;
+    background: var(--retro-shadow);
+    margin: 4px 0;
+}
+
+.retro-context-menu-shortcut {
+    margin-left: 20px;
+    font-size: 10px;
+    opacity: 0.7;
+}
+
+.retro-context-menu-sub {
+    position: relative;
+}
+
+.retro-context-menu-sub::after {
+    content: '▶';
+    font-size: 8px;
+    position: absolute;
+    right: 8px;
+}
+
+/* ============================================
+   DATA TABLE
+   ============================================ */
+.retro-table-container {
+    border: 1px solid;
+    border-color: var(--retro-shadow) var(--retro-highlight) var(--retro-highlight) var(--retro-shadow);
+    background: #fff;
+    overflow: auto;
+}
+
+.retro-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--retro-font-size);
+}
+
+.retro-table th {
+    background: linear-gradient(to bottom, var(--retro-bg), var(--retro-bg-dark));
+    padding: 6px 10px;
+    text-align: left;
+    font-weight: bold;
+    border-bottom: 1px solid var(--retro-shadow);
+    border-right: 1px solid var(--retro-shadow);
+    cursor: pointer;
+    user-select: none;
+    white-space: nowrap;
+}
+
+.retro-table th:last-child {
+    border-right: none;
+}
+
+.retro-table th:hover {
+    background: linear-gradient(to bottom, var(--retro-highlight), var(--retro-bg));
+}
+
+.retro-table th.sorted::after {
+    content: ' ▼';
+    font-size: 8px;
+}
+
+.retro-table th.sorted.asc::after {
+    content: ' ▲';
+}
+
+.retro-table td {
+    padding: 4px 10px;
+    border-bottom: 1px solid #eee;
+    border-right: 1px solid #eee;
+}
+
+.retro-table td:last-child {
+    border-right: none;
+}
+
+.retro-table tr:hover td {
+    background: var(--retro-info-bg);
+}
+
+.retro-table tr.selected td {
+    background: var(--retro-selected-bg);
+    color: #fff;
+}
+
+.retro-table-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px;
+    background: var(--retro-bg);
+    border-top: 1px solid var(--retro-shadow);
+}
+
+/* ============================================
+   DATE PICKER
+   ============================================ */
+.retro-datepicker {
+    position: relative;
+    display: inline-block;
+}
+
+.retro-datepicker-input {
+    display: flex;
+    gap: 4px;
+}
+
+.retro-datepicker-input input {
+    border: 1px solid;
+    border-color: var(--retro-shadow) var(--retro-highlight) var(--retro-highlight) var(--retro-shadow);
+    background: #fff;
+    padding: 3px 6px;
+    font-family: var(--retro-font-family);
+    font-size: var(--retro-font-size);
+    width: 100px;
+}
+
+.retro-datepicker-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 100;
+    display: none;
+}
+
+.retro-datepicker.open .retro-datepicker-dropdown {
+    display: block;
+}
+
+/* ============================================
+   DRAWER / SHEET
+   ============================================ */
+.retro-drawer-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 9998;
+}
+
+.retro-drawer {
+    position: fixed;
+    background: var(--retro-bg);
+    border: 1px solid var(--retro-border);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    box-shadow: -4px 0 12px rgba(0,0,0,0.3);
+}
+
+.retro-drawer.right {
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 320px;
+}
+
+.retro-drawer.left {
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 320px;
+}
+
+.retro-drawer.top {
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 300px;
+}
+
+.retro-drawer.bottom {
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 300px;
+}
+
+.retro-drawer-header {
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--retro-shadow);
+    background: linear-gradient(to bottom, var(--retro-bg), var(--retro-bg-dark));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.retro-drawer-title {
+    font-weight: bold;
+}
+
+.retro-drawer-close {
+    width: 20px;
+    height: 18px;
+    border: 1px solid;
+    border-color: var(--retro-highlight) var(--retro-shadow) var(--retro-shadow) var(--retro-highlight);
+    background: var(--retro-bg);
+    cursor: pointer;
+}
+
+.retro-drawer-body {
+    flex: 1;
+    padding: 12px;
+    overflow: auto;
+}
+
+.retro-drawer-footer {
+    padding: 8px 12px;
+    border-top: 1px solid var(--retro-shadow);
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+/* ============================================
+   EMPTY STATE
+   ============================================ */
+.retro-empty {
+    padding: 40px 20px;
+    text-align: center;
+    color: var(--retro-text-muted);
+}
+
+.retro-empty-icon {
+    font-size: 48px;
+    opacity: 0.5;
+    margin-bottom: 12px;
+}
+
+.retro-empty-title {
+    font-size: var(--retro-font-size-lg);
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: var(--retro-text);
+}
+
+.retro-empty-description {
+    font-size: var(--retro-font-size);
+    margin-bottom: 16px;
+}
+
+/* ============================================
+   FIELD / FORM
+   ============================================ */
+.retro-field {
+    margin-bottom: 12px;
+}
+
+.retro-label {
+    display: block;
+    margin-bottom: 4px;
+    font-weight: bold;
+    font-size: var(--retro-font-size);
+}
+
+.retro-label.required::after {
+    content: ' *';
+    color: var(--retro-danger);
+}
+
+.retro-field-hint {
+    font-size: var(--retro-font-size-sm);
+    color: var(--retro-text-muted);
+    margin-top: 4px;
+}
+
+.retro-field-error {
+    font-size: var(--retro-font-size-sm);
+    color: var(--retro-danger);
+    margin-top: 4px;
+}
+
+.retro-field.error .retro-input,
+.retro-field.error .retro-select,
+.retro-field.error .retro-textarea {
+    border-color: var(--retro-danger);
+    background: var(--retro-danger-bg);
+}
+
+.retro-form {
+    max-width: 400px;
+}
+
+.retro-form-row {
+    display: flex;
+    gap: 12px;
+}
+
+.retro-form-row .retro-field {
+    flex: 1;
+}
+
+.retro-form-actions {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid var(--retro-shadow);
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+}
+
+/* ============================================
+   HOVER CARD
+   ============================================ */
+.retro-hovercard {
+    position: relative;
+    display: inline-block;
+}
+
+.retro-hovercard-content {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--retro-bg);
+    border: 1px solid var(--retro-border);
+    box-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+    padding: 12px;
+    min-width: 200px;
+    z-index: 100;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s, visibility 0.2s;
+    margin-bottom: 8px;
+}
+
+.retro-hovercard:hover .retro-hovercard-content {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* ============================================
+   INPUT OTP
+   ============================================ */
+.retro-input-otp {
+    display: flex;
+    gap: 8px;
+}
+
+.retro-input-otp-slot {
+    width: 36px;
+    height: 40px;
+    border: 1px solid;
+    border-color: var(--retro-shadow) var(--retro-highlight) var(--retro-highlight) var(--retro-shadow);
+    background: #fff;
+    text-align: center;
+    font-size: 18px;
+    font-family: var(--retro-font-mono);
+}
+
+.retro-input-otp-slot:focus {
+    outline: none;
+    border-color: var(--retro-selected-bg);
+}
+
+.retro-input-otp-separator {
+    display: flex;
+    align-items: center;
+    color: var(--retro-text-muted);
+}
+
+/* ============================================
+   KBD (Keyboard Key)
+   ============================================ */
+.retro-kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    font-family: var(--retro-font-mono);
+    font-size: 10px;
+    background: linear-gradient(to bottom, #f5f5f5, #d0d0d0);
+    border: 1px solid;
+    border-color: #eee #999 #999 #eee;
+    border-radius: 3px;
+    box-shadow: 0 2px 0 #888;
+}
+
+/* ============================================
+   NAVIGATION MENU
+   ============================================ */
+.retro-nav {
+    background: var(--retro-bg);
+    border-bottom: 1px solid var(--retro-shadow);
+    padding: 0 4px;
+}
+
+.retro-nav-list {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.retro-nav-item {
+    position: relative;
+}
+
+.retro-nav-link {
+    display: block;
+    padding: 8px 16px;
+    text-decoration: none;
+    color: var(--retro-text);
+    font-size: var(--retro-font-size);
+    border: 1px solid transparent;
+}
+
+.retro-nav-link:hover {
+    background: var(--retro-selected-bg);
+    color: #fff;
+}
+
+.retro-nav-link.active {
+    background: var(--retro-bg);
+    border: 1px solid var(--retro-shadow);
+    border-bottom-color: var(--retro-bg);
+    position: relative;
+    top: 1px;
+}
+
+.retro-nav-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: var(--retro-bg);
+    border: 1px solid var(--retro-border);
+    min-width: 180px;
+    display: none;
+    z-index: 100;
+}
+
+.retro-nav-item:hover .retro-nav-dropdown {
+    display: block;
+}
+
+.retro-nav-dropdown-item {
+    display: block;
+    padding: 6px 16px;
+    text-decoration: none;
+    color: var(--retro-text);
+}
+
+.retro-nav-dropdown-item:hover {
+    background: var(--retro-selected-bg);
+    color: #fff;
+}
+
+/* ============================================
+   PAGINATION
+   ============================================ */
+.retro-pagination {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.retro-pagination-btn {
+    min-width: 26px;
+    height: 24px;
+    border: 1px solid;
+    border-color: var(--retro-highlight) var(--retro-shadow) var(--retro-shadow) var(--retro-highlight);
+    background: var(--retro-bg);
+    cursor: pointer;
+    font-size: var(--retro-font-size);
+    padding: 0 6px;
+}
+
+.retro-pagination-btn:hover {
+    background: var(--retro-highlight);
+}
+
+.retro-pagination-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.retro-pagination-btn.active {
+    background: var(--retro-selected-bg);
+    color: #fff;
+    border-color: #3a5974 #5a7994 #5a7994 #3a5974;
+}
+
+.retro-pagination-ellipsis {
+    padding: 0 6px;
+    color: var(--retro-text-muted);
+}
+
+/* ============================================
+   POPOVER
+   ============================================ */
+.retro-popover {
+    position: relative;
+    display: inline-block;
+}
+
+.retro-popover-content {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--retro-bg);
+    border: 1px solid var(--retro-border);
+    box-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+    padding: 12px;
+    min-width: 150px;
+    z-index: 100;
+    display: none;
+    margin-bottom: 8px;
+}
+
+.retro-popover.open .retro-popover-content {
+    display: block;
+}
+
+.retro-popover-content.bottom {
+    bottom: auto;
+    top: 100%;
+    margin-bottom: 0;
+    margin-top: 8px;
+}
+
+/* ============================================
+   RADIO GROUP
+   ============================================ */
+.retro-radio-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.retro-radio-group.horizontal {
+    flex-direction: row;
+    gap: 16px;
+}
+
+/* ============================================
+   RESIZABLE
+   ============================================ */
+.retro-resizable {
+    position: relative;
+}
+
+.retro-resize-handle {
+    position: absolute;
+    background: var(--retro-bg-dark);
+}
+
+.retro-resize-handle.right {
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 6px;
+    cursor: ew-resize;
+}
+
+.retro-resize-handle.bottom {
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    cursor: ns-resize;
+}
+
+.retro-resize-handle.corner {
+    right: 0;
+    bottom: 0;
+    width: 12px;
+    height: 12px;
+    cursor: nwse-resize;
+}
+
+.retro-resize-handle:hover {
+    background: var(--retro-selected-bg);
+}
+
+/* ============================================
+   SCROLL AREA
+   ============================================ */
+.retro-scroll-area {
+    overflow: auto;
+    border: 1px solid;
+    border-color: var(--retro-shadow) var(--retro-highlight) var(--retro-highlight) var(--retro-shadow);
+    background: #fff;
+}
+
+/* ============================================
+   SEPARATOR
+   ============================================ */
+.retro-separator {
+    height: 1px;
+    background: var(--retro-shadow);
+    margin: 8px 0;
+}
+
+.retro-separator.vertical {
+    width: 1px;
+    height: auto;
+    margin: 0 8px;
+    align-self: stretch;
+}
+
+.retro-separator.decorative {
+    height: 2px;
+    background: linear-gradient(to right, transparent, var(--retro-shadow), transparent);
+}
+
+/* ============================================
+   SIDEBAR
+   ============================================ */
+.retro-sidebar {
+    width: 200px;
+    background: var(--retro-bg);
+    border-right: 1px solid var(--retro-shadow);
+    display: flex;
+    flex-direction: column;
+}
+
+.retro-sidebar-header {
+    padding: 12px;
+    border-bottom: 1px solid var(--retro-shadow);
+    font-weight: bold;
+}
+
+.retro-sidebar-content {
+    flex: 1;
+    overflow: auto;
+}
+
+.retro-sidebar-section {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--retro-shadow);
+}
+
+.retro-sidebar-section-title {
+    padding: 4px 12px;
+    font-size: var(--retro-font-size-sm);
+    color: var(--retro-text-muted);
+    font-weight: bold;
+}
+
+.retro-sidebar-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    cursor: pointer;
+    font-size: var(--retro-font-size);
+}
+
+.retro-sidebar-item:hover {
+    background: var(--retro-info-bg);
+}
+
+.retro-sidebar-item.active {
+    background: var(--retro-selected-bg);
+    color: #fff;
+}
+
+.retro-sidebar-footer {
+    padding: 12px;
+    border-top: 1px solid var(--retro-shadow);
+}
+
+/* ============================================
+   SKELETON
+   ============================================ */
+.retro-skeleton {
+    background: linear-gradient(90deg, var(--retro-bg-dark) 25%, var(--retro-bg) 50%, var(--retro-bg-dark) 75%);
+    background-size: 200% 100%;
+    animation: retro-skeleton-pulse 1.5s infinite;
+    border: 1px solid var(--retro-shadow);
+}
+
+@keyframes retro-skeleton-pulse {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+.retro-skeleton.text {
+    height: 12px;
+    margin: 4px 0;
+}
+
+.retro-skeleton.title {
+    height: 16px;
+    width: 60%;
+    margin: 4px 0;
+}
+
+.retro-skeleton.avatar {
+    width: 32px;
+    height: 32px;
+}
+
+.retro-skeleton.button {
+    width: 80px;
+    height: 24px;
+}
+
+/* ============================================
+   SLIDER
+   ============================================ */
+.retro-slider {
+    position: relative;
+    height: 20px;
+    display: flex;
+    align-items: center;
+}
+
+.retro-slider-track {
+    width: 100%;
+    height: 6px;
+    background: #fff;
+    border: 1px solid;
+    border-color: var(--retro-shadow) var(--retro-highlight) var(--retro-highlight) var(--retro-shadow);
+    position: relative;
+}
+
+.retro-slider-fill {
+    height: 100%;
+    background: var(--retro-selected-bg);
+}
+
+.retro-slider-thumb {
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 14px;
+    height: 18px;
+    background: linear-gradient(to bottom, var(--retro-bg), var(--retro-bg-dark));
+    border: 1px solid;
+    border-color: var(--retro-highlight) var(--retro-shadow) var(--retro-shadow) var(--retro-highlight);
+    cursor: pointer;
+}
+
+.retro-slider-thumb:hover {
+    background: linear-gradient(to bottom, var(--retro-highlight), var(--retro-bg));
+}
+
+.retro-slider input[type="range"] {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+/* ============================================
+   SPINNER
+   ============================================ */
+.retro-spinner {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--retro-bg-dark);
+    border-top-color: var(--retro-selected-bg);
+    border-radius: 50%;
+    animation: retro-spin 0.8s linear infinite;
+}
+
+.retro-spinner.sm { width: 14px; height: 14px; border-width: 2px; }
+.retro-spinner.lg { width: 32px; height: 32px; border-width: 3px; }
+.retro-spinner.xl { width: 48px; height: 48px; border-width: 4px; }
+
+@keyframes retro-spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Hourglass spinner - more retro! */
+.retro-spinner.hourglass {
+    border: none;
+    background: none;
+    animation: none;
+}
+
+.retro-spinner.hourglass::before {
+    content: '⏳';
+    font-size: 20px;
+    animation: retro-hourglass 1s steps(2) infinite;
+}
+
+@keyframes retro-hourglass {
+    0%, 49% { content: '⏳'; }
+    50%, 100% { content: '⌛'; }
+}
+
+/* ============================================
+   SWITCH / TOGGLE
+   ============================================ */
+.retro-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.retro-switch-track {
+    width: 36px;
+    height: 18px;
+    background: var(--retro-bg-dark);
+    border: 1px solid;
+    border-color: var(--retro-shadow) var(--retro-highlight) var(--retro-highlight) var(--retro-shadow);
+    position: relative;
+}
+
+.retro-switch-thumb {
+    position: absolute;
+    top: 1px;
+    left: 1px;
+    width: 14px;
+    height: 14px;
+    background: linear-gradient(to bottom, var(--retro-bg), var(--retro-bg-darker));
+    border: 1px solid;
+    border-color: var(--retro-highlight) var(--retro-shadow) var(--retro-shadow) var(--retro-highlight);
+    transition: left 0.2s;
+}
+
+.retro-switch input {
+    display: none;
+}
+
+.retro-switch input:checked + .retro-switch-track {
+    background: var(--retro-selected-bg);
+}
+
+.retro-switch input:checked + .retro-switch-track .retro-switch-thumb {
+    left: 19px;
+}
+
+/* ============================================
+   TOAST / NOTIFICATION
+   ============================================ */
+.retro-toast-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.retro-toast-container.top-right {
+    bottom: auto;
+    top: 20px;
+}
+
+.retro-toast-container.top-left {
+    bottom: auto;
+    top: 20px;
+    right: auto;
+    left: 20px;
+}
+
+.retro-toast-container.bottom-left {
+    right: auto;
+    left: 20px;
+}
+
+.retro-toast {
+    background: var(--retro-bg);
+    border: 1px solid var(--retro-border);
+    box-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+    padding: 12px 16px;
+    min-width: 250px;
+    max-width: 350px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    animation: retro-toast-in 0.3s ease;
+}
+
+@keyframes retro-toast-in {
+    from {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.retro-toast.info { border-left: 4px solid var(--retro-info); }
+.retro-toast.success { border-left: 4px solid var(--retro-success); }
+.retro-toast.warning { border-left: 4px solid var(--retro-warning); }
+.retro-toast.danger { border-left: 4px solid var(--retro-danger); }
+
+.retro-toast-icon {
+    font-size: 16px;
+    flex-shrink: 0;
+}
+
+.retro-toast-content {
+    flex: 1;
+}
+
+.retro-toast-title {
+    font-weight: bold;
+    margin-bottom: 2px;
+}
+
+.retro-toast-message {
+    font-size: var(--retro-font-size);
+    opacity: 0.9;
+}
+
+.retro-toast-close {
+    background: none;
+    border: none;
+    cursor: pointer;
+    opacity: 0.6;
+    font-size: 14px;
+    padding: 0;
+}
+
+.retro-toast-close:hover {
+    opacity: 1;
+}
+
+/* ============================================
+   TOGGLE GROUP
+   ============================================ */
+.retro-toggle-group {
+    display: inline-flex;
+    border: 1px solid var(--retro-border);
+}
+
+.retro-toggle-group-item {
+    padding: 4px 12px;
+    border: none;
+    border-right: 1px solid var(--retro-shadow);
+    background: var(--retro-bg);
+    cursor: pointer;
+    font-family: var(--retro-font-family);
+    font-size: var(--retro-font-size);
+}
+
+.retro-toggle-group-item:last-child {
+    border-right: none;
+}
+
+.retro-toggle-group-item:hover {
+    background: var(--retro-bg-dark);
+}
+
+.retro-toggle-group-item.active {
+    background: var(--retro-selected-bg);
+    color: #fff;
+}
+
+/* ============================================
+   TYPOGRAPHY
+   ============================================ */
+.retro-h1 {
+    font-size: 24px;
+    font-weight: bold;
+    margin: 0 0 16px;
+    font-family: var(--retro-font-family);
+}
+
+.retro-h2 {
+    font-size: 20px;
+    font-weight: bold;
+    margin: 0 0 12px;
+    font-family: var(--retro-font-family);
+}
+
+.retro-h3 {
+    font-size: 16px;
+    font-weight: bold;
+    margin: 0 0 10px;
+    font-family: var(--retro-font-family);
+}
+
+.retro-h4 {
+    font-size: 14px;
+    font-weight: bold;
+    margin: 0 0 8px;
+    font-family: var(--retro-font-family);
+}
+
+.retro-p {
+    font-size: var(--retro-font-size);
+    line-height: 1.5;
+    margin: 0 0 8px;
+}
+
+.retro-small {
+    font-size: var(--retro-font-size-sm);
+}
+
+.retro-large {
+    font-size: var(--retro-font-size-lg);
+}
+
+.retro-lead {
+    font-size: 14px;
+    color: var(--retro-text-muted);
+}
+
+.retro-code {
+    font-family: var(--retro-font-mono);
+    background: var(--retro-bg-dark);
+    padding: 1px 4px;
+    border: 1px solid var(--retro-shadow);
+    font-size: var(--retro-font-size-sm);
+}
+
+.retro-pre {
+    font-family: var(--retro-font-mono);
+    background: #1e1e1e;
+    color: #d4d4d4;
+    padding: 12px;
+    border: 1px solid;
+    border-color: var(--retro-shadow) var(--retro-highlight) var(--retro-highlight) var(--retro-shadow);
+    overflow-x: auto;
+    font-size: var(--retro-font-size);
+    line-height: 1.4;
+}
+
+.retro-blockquote {
+    border-left: 4px solid var(--retro-selected-bg);
+    padding-left: 12px;
+    margin: 8px 0;
+    color: var(--retro-text-muted);
+    font-style: italic;
+}
+
+.retro-link {
+    color: var(--retro-link);
+    text-decoration: underline;
+}
+
+.retro-link:hover {
+    color: #004499;
+}
+

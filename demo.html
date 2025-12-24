@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retro GTK2 Theme - Complete Component Library</title>
+    <link rel="stylesheet" href="retro-theme.css">
+    <link rel="stylesheet" href="retro-components.css">
+    <style>
+        body {
+            font-family: 'Liberation Sans', sans-serif;
+            background: linear-gradient(135deg, #5f6a70 0%, #3d4449 100%);
+            min-height: 100vh;
+            padding: 20px;
+            margin: 0;
+        }
+        .demo-header {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        .demo-header h1 {
+            font-size: 28px;
+            margin: 0 0 8px;
+        }
+        .demo-header p {
+            opacity: 0.8;
+            margin: 0;
+        }
+        .demo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .demo-section {
+            background: var(--retro-bg);
+            border: 1px solid;
+            border-color: var(--retro-highlight) var(--retro-shadow) var(--retro-shadow) var(--retro-highlight);
+            box-shadow: 3px 3px 8px rgba(0,0,0,0.3);
+        }
+        .demo-section-header {
+            background: linear-gradient(to bottom, #5c7a99, #4a6984);
+            color: #fff;
+            padding: 6px 12px;
+            font-weight: bold;
+            font-size: 12px;
+            text-shadow: 1px 1px 1px rgba(0,0,0,0.3);
+            border-bottom: 1px solid #3d5a73;
+        }
+        .demo-section-body {
+            padding: 12px;
+        }
+        .demo-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        .demo-row:last-child {
+            margin-bottom: 0;
+        }
+        .demo-label {
+            font-size: 10px;
+            color: #666;
+            margin-bottom: 4px;
+        }
+        .demo-spacer {
+            height: 8px;
+        }
+        .full-width {
+            grid-column: 1 / -1;
+        }
+    </style>
+</head>
+<body>
+    <div class="demo-header">
+        <h1>🖥️ Retro GTK2 Theme Components</h1>
+        <p>A complete UI component library inspired by classic Linux applications</p>
+    </div>
+
+    <div class="demo-grid retro">
+
+        <!-- BUTTONS -->
+        <div class="demo-section">
+            <div class="demo-section-header">Buttons</div>
+            <div class="demo-section-body">
+                <div class="demo-label">Variants</div>
+                <div class="demo-row">
+                    <button class="retro-btn">Default</button>
+                    <button class="retro-btn primary">Primary</button>
+                    <button class="retro-btn success">Success</button>
+                    <button class="retro-btn danger">Danger</button>
+                </div>
+                <div class="demo-label">Sizes</div>
+                <div class="demo-row">
+                    <button class="retro-btn sm">Small</button>
+                    <button class="retro-btn">Medium</button>
+                    <button class="retro-btn lg">Large</button>
+                </div>
+                <div class="demo-label">States</div>
+                <div class="demo-row">
+                    <button class="retro-btn" disabled>Disabled</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- BUTTON GROUP -->
+        <div class="demo-section">
+            <div class="demo-section-header">Button Group</div>
+            <div class="demo-section-body">
+                <div class="demo-row">
+                    <div class="retro-btn-group">
+                        <button class="retro-btn">Left</button>
+                        <button class="retro-btn">Center</button>
+                        <button class="retro-btn">Right</button>
+                    </div>
+                </div>
+                <div class="demo-row">
+                    <div class="retro-btn-group vertical">
+                        <button class="retro-btn">Top</button>
+                        <button class="retro-btn">Middle</button>
+                        <button class="retro-btn">Bottom</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TOGGLE GROUP -->
+        <div class="demo-section">
+            <div class="demo-section-header">Toggle Group</div>
+            <div class="demo-section-body" id="toggle-group-demo"></div>
+        </div>
+
+        <!-- BADGES -->
+        <div class="demo-section">
+            <div class="demo-section-header">Badge</div>
+            <div class="demo-section-body">
+                <div class="demo-row">
+                    <span class="retro-badge">Default</span>
+                    <span class="retro-badge primary">Primary</span>
+                    <span class="retro-badge success">Success</span>
+                    <span class="retro-badge warning">Warning</span>
+                    <span class="retro-badge danger">Danger</span>
+                </div>
+                <div class="demo-row">
+                    <span class="retro-badge outline">Outline</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- INPUTS -->
+        <div class="demo-section">
+            <div class="demo-section-header">Input</div>
+            <div class="demo-section-body">
+                <input type="text" class="retro-input" placeholder="Text input" style="width:100%; margin-bottom:8px;">
+                <input type="password" class="retro-input" placeholder="Password" style="width:100%; margin-bottom:8px;">
+                <input type="number" class="retro-input" placeholder="Number" style="width:100%;">
+            </div>
+        </div>
+
+        <!-- INPUT GROUP -->
+        <div class="demo-section">
+            <div class="demo-section-header">Input Group</div>
+            <div class="demo-section-body" id="input-group-demo"></div>
+        </div>
+
+        <!-- INPUT OTP -->
+        <div class="demo-section">
+            <div class="demo-section-header">Input OTP</div>
+            <div class="demo-section-body" id="otp-demo"></div>
+        </div>
+
+        <!-- TEXTAREA -->
+        <div class="demo-section">
+            <div class="demo-section-header">Textarea</div>
+            <div class="demo-section-body">
+                <textarea class="retro-textarea" rows="3" style="width:100%">Multi-line text input...</textarea>
+            </div>
+        </div>
+
+        <!-- SELECT -->
+        <div class="demo-section">
+            <div class="demo-section-header">Select / Native Select</div>
+            <div class="demo-section-body">
+                <select class="retro-select" style="width:100%">
+                    <option>Option 1</option>
+                    <option>Option 2</option>
+                    <option>Option 3</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- CHECKBOX -->
+        <div class="demo-section">
+            <div class="demo-section-header">Checkbox</div>
+            <div class="demo-section-body">
+                <label class="retro-checkbox"><input type="checkbox" checked> Option 1</label><br>
+                <label class="retro-checkbox"><input type="checkbox"> Option 2</label><br>
+                <label class="retro-checkbox"><input type="checkbox" disabled> Disabled</label>
+            </div>
+        </div>
+
+        <!-- RADIO GROUP -->
+        <div class="demo-section">
+            <div class="demo-section-header">Radio Group</div>
+            <div class="demo-section-body">
+                <div class="retro-radio-group">
+                    <label class="retro-radio"><input type="radio" name="r1" checked> Option A</label>
+                    <label class="retro-radio"><input type="radio" name="r1"> Option B</label>
+                    <label class="retro-radio"><input type="radio" name="r1"> Option C</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- SWITCH -->
+        <div class="demo-section">
+            <div class="demo-section-header">Switch</div>
+            <div class="demo-section-body" id="switch-demo"></div>
+        </div>
+
+        <!-- SLIDER -->
+        <div class="demo-section">
+            <div class="demo-section-header">Slider</div>
+            <div class="demo-section-body" id="slider-demo"></div>
+        </div>
+
+        <!-- FIELD / FORM -->
+        <div class="demo-section">
+            <div class="demo-section-header">Field / Form</div>
+            <div class="demo-section-body" id="field-demo"></div>
+        </div>
+
+        <!-- LABEL -->
+        <div class="demo-section">
+            <div class="demo-section-header">Label</div>
+            <div class="demo-section-body">
+                <label class="retro-label">Normal Label</label>
+                <label class="retro-label required">Required Label</label>
+            </div>
+        </div>
+
+        <!-- ALERT -->
+        <div class="demo-section">
+            <div class="demo-section-header">Alert</div>
+            <div class="demo-section-body" id="alert-demo"></div>
+        </div>
+
+        <!-- AVATAR -->
+        <div class="demo-section">
+            <div class="demo-section-header">Avatar</div>
+            <div class="demo-section-body" id="avatar-demo"></div>
+        </div>
+
+        <!-- BREADCRUMB -->
+        <div class="demo-section">
+            <div class="demo-section-header">Breadcrumb</div>
+            <div class="demo-section-body" id="breadcrumb-demo"></div>
+        </div>
+
+        <!-- TABS -->
+        <div class="demo-section">
+            <div class="demo-section-header">Tabs</div>
+            <div class="demo-section-body" id="tabs-demo"></div>
+        </div>
+
+        <!-- ACCORDION -->
+        <div class="demo-section">
+            <div class="demo-section-header">Accordion</div>
+            <div class="demo-section-body" id="accordion-demo"></div>
+        </div>
+
+        <!-- COLLAPSIBLE -->
+        <div class="demo-section">
+            <div class="demo-section-header">Collapsible</div>
+            <div class="demo-section-body" id="collapsible-demo"></div>
+        </div>
+
+        <!-- CARD -->
+        <div class="demo-section">
+            <div class="demo-section-header">Card</div>
+            <div class="demo-section-body" id="card-demo"></div>
+        </div>
+
+        <!-- CALENDAR -->
+        <div class="demo-section">
+            <div class="demo-section-header">Calendar</div>
+            <div class="demo-section-body" id="calendar-demo"></div>
+        </div>
+
+        <!-- PROGRESS -->
+        <div class="demo-section">
+            <div class="demo-section-header">Progress</div>
+            <div class="demo-section-body" id="progress-demo"></div>
+        </div>
+
+        <!-- SPINNER -->
+        <div class="demo-section">
+            <div class="demo-section-header">Spinner</div>
+            <div class="demo-section-body" id="spinner-demo"></div>
+        </div>
+
+        <!-- SKELETON -->
+        <div class="demo-section">
+            <div class="demo-section-header">Skeleton</div>
+            <div class="demo-section-body" id="skeleton-demo"></div>
+        </div>
+
+        <!-- PAGINATION -->
+        <div class="demo-section">
+            <div class="demo-section-header">Pagination</div>
+            <div class="demo-section-body" id="pagination-demo"></div>
+        </div>
+
+        <!-- TOOLBAR -->
+        <div class="demo-section">
+            <div class="demo-section-header">Toolbar</div>
+            <div class="demo-section-body" id="toolbar-demo" style="padding:0;"></div>
+        </div>
+
+        <!-- MENUBAR -->
+        <div class="demo-section">
+            <div class="demo-section-header">Menubar</div>
+            <div class="demo-section-body" id="menubar-demo" style="padding:0;"></div>
+        </div>
+
+        <!-- NAVIGATION MENU -->
+        <div class="demo-section">
+            <div class="demo-section-header">Navigation Menu</div>
+            <div class="demo-section-body" style="padding:0;">
+                <nav class="retro-nav">
+                    <ul class="retro-nav-list">
+                        <li class="retro-nav-item"><a href="#" class="retro-nav-link active">Home</a></li>
+                        <li class="retro-nav-item">
+                            <a href="#" class="retro-nav-link">Products</a>
+                            <div class="retro-nav-dropdown">
+                                <a href="#" class="retro-nav-dropdown-item">Item 1</a>
+                                <a href="#" class="retro-nav-dropdown-item">Item 2</a>
+                            </div>
+                        </li>
+                        <li class="retro-nav-item"><a href="#" class="retro-nav-link">About</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+
+        <!-- DROPDOWN MENU -->
+        <div class="demo-section">
+            <div class="demo-section-header">Dropdown Menu</div>
+            <div class="demo-section-body">
+                <div class="retro-dropdown">
+                    <button class="retro-btn">Dropdown ▼</button>
+                    <div class="retro-dropdown-content">
+                        <button class="retro-dropdown-item">Option 1</button>
+                        <button class="retro-dropdown-item">Option 2</button>
+                        <div class="retro-dropdown-divider"></div>
+                        <button class="retro-dropdown-item">Option 3</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CONTEXT MENU -->
+        <div class="demo-section">
+            <div class="demo-section-header">Context Menu</div>
+            <div class="demo-section-body">
+                <div id="context-area" style="background:#fff; padding:20px; text-align:center; border:1px dashed #999;">
+                    Right-click here
+                </div>
+            </div>
+        </div>
+
+        <!-- POPOVER -->
+        <div class="demo-section">
+            <div class="demo-section-header">Popover</div>
+            <div class="demo-section-body" id="popover-demo"></div>
+        </div>
+
+        <!-- HOVER CARD -->
+        <div class="demo-section">
+            <div class="demo-section-header">Hover Card</div>
+            <div class="demo-section-body" id="hovercard-demo"></div>
+        </div>
+
+        <!-- TOOLTIP -->
+        <div class="demo-section">
+            <div class="demo-section-header">Tooltip</div>
+            <div class="demo-section-body">
+                <span class="retro-tooltip" data-tooltip="This is a tooltip!">
+                    <button class="retro-btn">Hover me</button>
+                </span>
+            </div>
+        </div>
+
+        <!-- DIALOG -->
+        <div class="demo-section">
+            <div class="demo-section-header">Dialog / Alert Dialog</div>
+            <div class="demo-section-body">
+                <button class="retro-btn" onclick="showDialog()">Open Dialog</button>
+                <button class="retro-btn" onclick="showAlertDialog()">Alert Dialog</button>
+            </div>
+        </div>
+
+        <!-- DRAWER / SHEET -->
+        <div class="demo-section">
+            <div class="demo-section-header">Drawer / Sheet</div>
+            <div class="demo-section-body">
+                <button class="retro-btn" onclick="showDrawer('right')">Right</button>
+                <button class="retro-btn" onclick="showDrawer('left')">Left</button>
+                <button class="retro-btn" onclick="showDrawer('bottom')">Bottom</button>
+            </div>
+        </div>
+
+        <!-- TOAST -->
+        <div class="demo-section">
+            <div class="demo-section-header">Toast / Sonner</div>
+            <div class="demo-section-body">
+                <button class="retro-btn" onclick="RetroTheme.toast({title:'Info',message:'This is an info message',variant:'info'})">Info</button>
+                <button class="retro-btn success" onclick="RetroTheme.toast({title:'Success',message:'Operation completed!',variant:'success'})">Success</button>
+                <button class="retro-btn danger" onclick="RetroTheme.toast({title:'Error',message:'Something went wrong',variant:'danger'})">Error</button>
+            </div>
+        </div>
+
+        <!-- PANELS -->
+        <div class="demo-section">
+            <div class="demo-section-header">Panels</div>
+            <div class="demo-section-body">
+                <div class="demo-row">
+                    <div class="retro-panel" style="padding:8px; flex:1;">Panel</div>
+                    <div class="retro-panel-inset" style="padding:8px; flex:1;">Inset</div>
+                    <div class="retro-panel-raised" style="padding:8px; flex:1;">Raised</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FRAME -->
+        <div class="demo-section">
+            <div class="demo-section-header">Frame (Fieldset)</div>
+            <div class="demo-section-body" id="frame-demo"></div>
+        </div>
+
+        <!-- SEPARATOR -->
+        <div class="demo-section">
+            <div class="demo-section-header">Separator</div>
+            <div class="demo-section-body">
+                <p style="margin:0;">Content above</p>
+                <div class="retro-separator"></div>
+                <p style="margin:0;">Content below</p>
+                <div class="retro-separator decorative"></div>
+                <p style="margin:0;">Decorative</p>
+            </div>
+        </div>
+
+        <!-- LIST -->
+        <div class="demo-section">
+            <div class="demo-section-header">List / Item</div>
+            <div class="demo-section-body" id="list-demo"></div>
+        </div>
+
+        <!-- DATA TABLE -->
+        <div class="demo-section full-width">
+            <div class="demo-section-header">Data Table</div>
+            <div class="demo-section-body" id="table-demo" style="padding:0;"></div>
+        </div>
+
+        <!-- CAROUSEL -->
+        <div class="demo-section">
+            <div class="demo-section-header">Carousel</div>
+            <div class="demo-section-body" id="carousel-demo"></div>
+        </div>
+
+        <!-- SIDEBAR -->
+        <div class="demo-section">
+            <div class="demo-section-header">Sidebar</div>
+            <div class="demo-section-body" style="padding:0;">
+                <div class="retro-sidebar" style="width:100%; height:200px;">
+                    <div class="retro-sidebar-header">Explorer</div>
+                    <div class="retro-sidebar-content">
+                        <div class="retro-sidebar-section">
+                            <div class="retro-sidebar-section-title">Files</div>
+                            <div class="retro-sidebar-item active">📄 index.html</div>
+                            <div class="retro-sidebar-item">📄 styles.css</div>
+                            <div class="retro-sidebar-item">📄 app.js</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SCROLL AREA -->
+        <div class="demo-section">
+            <div class="demo-section-header">Scroll Area</div>
+            <div class="demo-section-body">
+                <div class="retro-scroll-area retro-scroll" style="height:100px;">
+                    <div style="padding:8px;">
+                        <p>Line 1</p><p>Line 2</p><p>Line 3</p><p>Line 4</p>
+                        <p>Line 5</p><p>Line 6</p><p>Line 7</p><p>Line 8</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- EMPTY -->
+        <div class="demo-section">
+            <div class="demo-section-header">Empty State</div>
+            <div class="demo-section-body" id="empty-demo"></div>
+        </div>
+
+        <!-- KBD -->
+        <div class="demo-section">
+            <div class="demo-section-header">Kbd (Keyboard)</div>
+            <div class="demo-section-body" id="kbd-demo"></div>
+        </div>
+
+        <!-- TYPOGRAPHY -->
+        <div class="demo-section">
+            <div class="demo-section-header">Typography</div>
+            <div class="demo-section-body">
+                <h1 class="retro-h1">Heading 1</h1>
+                <h2 class="retro-h2">Heading 2</h2>
+                <h3 class="retro-h3">Heading 3</h3>
+                <h4 class="retro-h4">Heading 4</h4>
+                <p class="retro-p">Regular paragraph text.</p>
+                <p class="retro-lead">Lead text (larger, muted)</p>
+                <p class="retro-small">Small text</p>
+                <p><code class="retro-code">inline code</code></p>
+                <blockquote class="retro-blockquote">Blockquote text</blockquote>
+                <a href="#" class="retro-link">Link text</a>
+            </div>
+        </div>
+
+        <!-- CODE / PRE -->
+        <div class="demo-section">
+            <div class="demo-section-header">Code Block</div>
+            <div class="demo-section-body">
+                <pre class="retro-pre">function hello() {
+    console.log("Hello World!");
+}</pre>
+            </div>
+        </div>
+
+        <!-- DIFF HIGHLIGHTING -->
+        <div class="demo-section">
+            <div class="demo-section-header">Diff Highlighting</div>
+            <div class="demo-section-body">
+                <div class="retro-panel-inset retro-mono" style="padding:0;">
+                    <div style="display:flex; padding:2px 4px;" class="retro-diff-add">
+                        <span class="retro-line-numbers" style="width:30px;">+</span>
+                        <span style="padding-left:8px;">added line</span>
+                    </div>
+                    <div style="display:flex; padding:2px 4px;" class="retro-diff-delete">
+                        <span class="retro-line-numbers" style="width:30px;">-</span>
+                        <span style="padding-left:8px;">deleted line</span>
+                    </div>
+                    <div style="display:flex; padding:2px 4px;" class="retro-diff-change">
+                        <span class="retro-line-numbers" style="width:30px;">~</span>
+                        <span style="padding-left:8px;">changed <span class="retro-diff-highlight">word</span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- STATUS BAR -->
+        <div class="demo-section">
+            <div class="demo-section-header">Status Bar</div>
+            <div class="demo-section-body" id="statusbar-demo" style="padding:0;"></div>
+        </div>
+
+        <!-- WINDOW -->
+        <div class="demo-section full-width">
+            <div class="demo-section-header">Window Component</div>
+            <div class="demo-section-body" id="window-demo"></div>
+        </div>
+
+    </div>
+
+    <script src="retro-theme.js"></script>
+    <script src="retro-components.js"></script>
+    <script>
+        // Toggle Group
+        document.getElementById('toggle-group-demo').appendChild(
+            RetroTheme.createToggleGroup([
+                { label: 'Left' },
+                { label: 'Center' },
+                { label: 'Right' }
+            ], { value: [1] })
+        );
+
+        // Input Group
+        document.getElementById('input-group-demo').appendChild(
+            RetroTheme.createInputGroup({
+                value: '/home/user/documents',
+                buttonText: 'Browse...',
+                readonly: true
+            })
+        );
+
+        // OTP Input
+        document.getElementById('otp-demo').appendChild(
+            RetroTheme.createInputOTP({ length: 6, separator: 3 })
+        );
+
+        // Switch
+        const switchDemo = document.getElementById('switch-demo');
+        switchDemo.appendChild(RetroTheme.createSwitch({ label: 'Enable feature', checked: true }));
+        switchDemo.appendChild(document.createElement('br'));
+        switchDemo.appendChild(RetroTheme.createSwitch({ label: 'Dark mode' }));
+
+        // Slider
+        document.getElementById('slider-demo').appendChild(
+            RetroTheme.createSlider({ min: 0, max: 100, value: 60 })
+        );
+
+        // Field
+        const fieldDemo = document.getElementById('field-demo');
+        fieldDemo.appendChild(RetroTheme.createField({ label: 'Username', required: true, placeholder: 'Enter username' }));
+        fieldDemo.appendChild(RetroTheme.createField({ label: 'Email', type: 'email', hint: 'We won\'t share your email' }));
+        fieldDemo.appendChild(RetroTheme.createField({ label: 'Role', type: 'select', options: [{value:'admin',label:'Admin'},{value:'user',label:'User'}] }));
+
+        // Alert
+        const alertDemo = document.getElementById('alert-demo');
+        alertDemo.appendChild(RetroTheme.createAlert({ variant: 'info', title: 'Info', message: 'This is informational.' }));
+        alertDemo.appendChild(document.createElement('br'));
+        alertDemo.appendChild(RetroTheme.createAlert({ variant: 'success', message: 'Operation successful!' }));
+
+        // Avatar
+        const avatarDemo = document.getElementById('avatar-demo');
+        avatarDemo.appendChild(RetroTheme.createAvatar({ initials: 'JD', size: 'sm' }));
+        avatarDemo.appendChild(document.createTextNode(' '));
+        avatarDemo.appendChild(RetroTheme.createAvatar({ initials: 'AB', size: 'md' }));
+        avatarDemo.appendChild(document.createTextNode(' '));
+        avatarDemo.appendChild(RetroTheme.createAvatar({ initials: 'XY', size: 'lg', shape: 'round' }));
+        avatarDemo.appendChild(document.createElement('br'));
+        avatarDemo.appendChild(document.createElement('br'));
+        avatarDemo.appendChild(RetroTheme.createAvatarGroup([
+            { initials: 'A' }, { initials: 'B' }, { initials: 'C' }, { initials: 'D' }
+        ]));
+
+        // Breadcrumb
+        document.getElementById('breadcrumb-demo').appendChild(
+            RetroTheme.createBreadcrumb([
+                { label: 'Home', href: '#' },
+                { label: 'Products', href: '#' },
+                { label: 'Category', href: '#' },
+                { label: 'Current Page' }
+            ])
+        );
+
+        // Tabs
+        document.getElementById('tabs-demo').appendChild(
+            RetroTheme.createTabs([
+                { label: 'Tab 1', content: '<p style="padding:8px;">Content 1</p>' },
+                { label: 'Tab 2', content: '<p style="padding:8px;">Content 2</p>' },
+                { label: 'Tab 3', content: '<p style="padding:8px;">Content 3</p>' }
+            ], { closable: true })
+        );
+
+        // Accordion
+        document.getElementById('accordion-demo').appendChild(
+            RetroTheme.createAccordion([
+                { title: 'Section 1', content: 'Content for section 1' },
+                { title: 'Section 2', content: 'Content for section 2' },
+                { title: 'Section 3', content: 'Content for section 3' }
+            ], { defaultOpen: [0] })
+        );
+
+        // Collapsible
+        document.getElementById('collapsible-demo').appendChild(
+            RetroTheme.createCollapsible({ trigger: 'Click to expand', content: 'Hidden content here!', open: false })
+        );
+
+        // Card
+        document.getElementById('card-demo').appendChild(
+            RetroTheme.createCard({
+                title: 'Card Title',
+                description: 'Card description',
+                content: '<p>Card body content goes here.</p>',
+                footer: '<button class="retro-btn sm">Action</button>'
+            })
+        );
+
+        // Calendar
+        document.getElementById('calendar-demo').appendChild(
+            RetroTheme.createCalendar({ onSelect: (d) => console.log('Selected:', d) })
+        );
+
+        // Progress
+        const progressDemo = document.getElementById('progress-demo');
+        const progress = RetroTheme.createProgressBar(65);
+        progressDemo.appendChild(progress);
+        progressDemo.innerHTML += '<br><br>';
+        const animBtn = RetroTheme.createButton('Animate', {
+            onClick: () => {
+                let v = 0;
+                const i = setInterval(() => {
+                    v += 5;
+                    progress.setValue(v);
+                    if (v >= 100) clearInterval(i);
+                }, 100);
+            }
+        });
+        progressDemo.appendChild(animBtn);
+
+        // Spinner
+        const spinnerDemo = document.getElementById('spinner-demo');
+        spinnerDemo.appendChild(RetroTheme.createSpinner({ size: 'sm' }));
+        spinnerDemo.appendChild(document.createTextNode('  '));
+        spinnerDemo.appendChild(RetroTheme.createSpinner());
+        spinnerDemo.appendChild(document.createTextNode('  '));
+        spinnerDemo.appendChild(RetroTheme.createSpinner({ size: 'lg' }));
+        spinnerDemo.appendChild(document.createTextNode('  '));
+        spinnerDemo.appendChild(RetroTheme.createSpinner({ type: 'hourglass' }));
+
+        // Skeleton
+        const skeletonDemo = document.getElementById('skeleton-demo');
+        skeletonDemo.appendChild(RetroTheme.createSkeleton('title'));
+        skeletonDemo.appendChild(RetroTheme.createSkeleton('text', { count: 3 }));
+
+        // Pagination
+        document.getElementById('pagination-demo').appendChild(
+            RetroTheme.createPagination({ total: 10, current: 3, onChange: (p) => console.log('Page:', p) })
+        );
+
+        // Toolbar
+        document.getElementById('toolbar-demo').appendChild(
+            RetroTheme.createToolbar([
+                [{ icon: RetroTheme.icons.newFile, title: 'New' }, { icon: RetroTheme.icons.open, title: 'Open' }, { icon: RetroTheme.icons.save, title: 'Save' }],
+                [{ icon: RetroTheme.icons.undo, title: 'Undo' }, { icon: RetroTheme.icons.redo, title: 'Redo' }],
+                [{ icon: RetroTheme.icons.settings, title: 'Settings' }]
+            ])
+        );
+
+        // Menubar
+        document.getElementById('menubar-demo').appendChild(
+            RetroTheme.createMenuBar([
+                { label: 'File', items: [{ label: 'New' }, { label: 'Open' }, { divider: true }, { label: 'Exit' }] },
+                { label: 'Edit', items: [{ label: 'Undo' }, { label: 'Redo' }] },
+                { label: 'Help', items: [{ label: 'About' }] }
+            ])
+        );
+
+        // Context Menu
+        const contextMenu = RetroTheme.createContextMenu([
+            { label: 'Cut', shortcut: 'Ctrl+X' },
+            { label: 'Copy', shortcut: 'Ctrl+C' },
+            { label: 'Paste', shortcut: 'Ctrl+V' },
+            { separator: true },
+            { label: 'Delete', onClick: () => alert('Delete!') }
+        ]);
+        document.body.appendChild(contextMenu);
+        document.getElementById('context-area').addEventListener('contextmenu', (e) => {
+            e.preventDefault();
+            contextMenu.show(e.clientX, e.clientY);
+        });
+
+        // Popover
+        document.getElementById('popover-demo').appendChild(
+            RetroTheme.createPopover({
+                trigger: '<button class="retro-btn">Click for popover</button>',
+                content: '<strong>Popover</strong><br>Some content here',
+                position: 'bottom'
+            })
+        );
+
+        // Hover Card
+        document.getElementById('hovercard-demo').appendChild(
+            RetroTheme.createHoverCard(
+                '<span style="text-decoration:underline; cursor:pointer;">Hover over me</span>',
+                '<strong>User Info</strong><br>Name: John Doe<br>Role: Admin'
+            )
+        );
+
+        // Frame
+        document.getElementById('frame-demo').appendChild(
+            RetroTheme.createFrame('Options', `
+                <label class="retro-checkbox"><input type="checkbox" checked> Enable</label><br>
+                <label class="retro-checkbox"><input type="checkbox"> Advanced</label>
+            `)
+        );
+
+        // List
+        document.getElementById('list-demo').appendChild(
+            RetroTheme.createList(['Item 1', 'Item 2', 'Item 3', 'Item 4'], { selectedIndex: 0 })
+        );
+
+        // Data Table
+        document.getElementById('table-demo').appendChild(
+            RetroTheme.createDataTable({
+                columns: [
+                    { key: 'id', label: 'ID' },
+                    { key: 'name', label: 'Name' },
+                    { key: 'email', label: 'Email' },
+                    { key: 'role', label: 'Role' }
+                ],
+                data: [
+                    { id: 1, name: 'John Doe', email: 'john@example.com', role: 'Admin' },
+                    { id: 2, name: 'Jane Smith', email: 'jane@example.com', role: 'User' },
+                    { id: 3, name: 'Bob Wilson', email: 'bob@example.com', role: 'User' },
+                    { id: 4, name: 'Alice Brown', email: 'alice@example.com', role: 'Editor' }
+                ],
+                sortable: true,
+                selectable: true
+            })
+        );
+
+        // Carousel
+        document.getElementById('carousel-demo').appendChild(
+            RetroTheme.createCarousel([
+                '<div style="background:#4a6984; color:#fff; padding:40px; text-align:center;">Slide 1</div>',
+                '<div style="background:#6a4984; color:#fff; padding:40px; text-align:center;">Slide 2</div>',
+                '<div style="background:#498469; color:#fff; padding:40px; text-align:center;">Slide 3</div>'
+            ])
+        );
+
+        // Empty
+        document.getElementById('empty-demo').appendChild(
+            RetroTheme.createEmpty({
+                icon: '📭',
+                title: 'No messages',
+                description: 'Your inbox is empty',
+                action: { text: 'Refresh', onClick: () => alert('Refreshing...') }
+            })
+        );
+
+        // KBD
+        const kbdDemo = document.getElementById('kbd-demo');
+        kbdDemo.appendChild(RetroTheme.createKbd(['Ctrl', 'S']));
+        kbdDemo.appendChild(document.createTextNode(' Save | '));
+        kbdDemo.appendChild(RetroTheme.createKbd(['Ctrl', 'Shift', 'P']));
+        kbdDemo.appendChild(document.createTextNode(' Command'));
+
+        // Status Bar
+        document.getElementById('statusbar-demo').appendChild(
+            RetroTheme.createStatusBar([
+                { text: 'Ln 42, Col 15' },
+                { text: 'UTF-8', bordered: true },
+                { text: 'Python', bordered: true },
+                { text: 'Ready' }
+            ])
+        );
+
+        // Window
+        document.getElementById('window-demo').appendChild(
+            RetroTheme.createWindow({
+                title: 'Sample Application',
+                content: `
+                    <div class="retro-menubar">
+                        <button class="retro-menu-item">File</button>
+                        <button class="retro-menu-item">Edit</button>
+                        <button class="retro-menu-item">Help</button>
+                    </div>
+                    <div style="padding:16px; background:#fff; min-height:60px;">
+                        Window content area
+                    </div>
+                    <div class="retro-statusbar">
+                        <span class="retro-statusbar-item">Ready</span>
+                    </div>
+                `
+            })
+        );
+
+        // Dialog function
+        function showDialog() {
+            const dialog = RetroTheme.createDialog({
+                title: 'Dialog Title',
+                content: '<p>This is a dialog box with some content.</p>',
+                buttons: [
+                    { text: 'Cancel' },
+                    { text: 'OK', variant: 'primary' }
+                ]
+            });
+            document.body.appendChild(dialog);
+        }
+
+        function showAlertDialog() {
+            const dialog = RetroTheme.createDialog({
+                title: '⚠️ Warning',
+                content: '<p>Are you sure you want to proceed? This action cannot be undone.</p>',
+                buttons: [
+                    { text: 'Cancel' },
+                    { text: 'Delete', variant: 'danger' }
+                ]
+            });
+            document.body.appendChild(dialog);
+        }
+
+        // Drawer function
+        function showDrawer(position) {
+            const drawer = RetroTheme.createDrawer({
+                title: 'Drawer ' + position,
+                content: '<p>Drawer content goes here.</p><p>You can put any content inside.</p>',
+                position: position,
+                footer: '<button class="retro-btn">Save</button>'
+            });
+            document.body.appendChild(drawer);
+        }
+    </script>
+</body>
+</html>
